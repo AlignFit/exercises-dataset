@@ -131,7 +131,7 @@ cd ../iac-infra && ./scripts/update.sh models
 
 ---
 
-## Resultados atuais (base v2)
+## Resultados atuais (base v3)
 
 Acurácia balanceada **por pessoa** (o modelo nunca viu a pessoa testada);
 50% equivale a um palpite aleatório.
@@ -146,18 +146,33 @@ conformidade e o modelo anterior (XGBoost só com coordenadas):
 | Agachamento | 58,3% | 58% | 67% | 68,1% | 75,0% |
 | Bíceps | 70,8% | 91% | 42% | 79,2% | 70,8% |
 | Desenvolvimento | 79,2% | 92% | 83% | 77,8% | 62,5% |
-| Elevação lateral | 59,7% | 67% | 50% | 72,2% | 65,3% |
-| **Média** | **67,0%** | | | **74,3%** | **68,4%** |
+| Elevação lateral ¹ | 52,4% | 30% | 78% | 58,7% | 65,3% |
 
-**Teste externo** (11 vídeos de elevação lateral correta, gravados fora da
-base): exercício identificado em 11/11 (anterior: 10/11); execução aceita
-como correta em 8/11 pelo XGBoost biomecânico e pela conformidade (anterior:
-3/11).
+¹ Treinada na base v3 (com os 30 vídeos novos); os demais exercícios usam
+os mesmos dados da v2.
+
+### Elevação lateral: efeito dos 30 vídeos novos
+
+| Modelo | Base | Por pessoa | Por sessão | Erradas detectadas (por sessão) | Teste externo: corretas aceitas |
+|---|---|---|---|---|---|
+| XGBoost | v2 | 59,7% | 54,2% | 5/12 | 8/11 |
+| **XGBoost (em uso)** | **v3** | 52,4% | **79,6%** | **21/27** | **10/11** |
+| Conformidade | v2 | 72,2% | 79,2% | 11/12 | 8/11 |
+| Conformidade | v3 | 58,7% | 74,1% | 21/27 | 6/11 |
+
+- **Teste externo:** 11 vídeos de elevação lateral **correta** de pessoas que
+  nunca estiveram na base. O exercício é identificado em 11/11. Modelo
+  original (coordenadas): 3/11 corretas aceitas.
+- **Por sessão** (cada sessão testada com um modelo treinado sem ela): o
+  XGBoost passou de 54% para 80% com os vídeos novos.
+- **Por pessoa** caiu (52%), principalmente em bruno (25%): a maioria dos
+  vídeos é de paulo e o modelo ainda não generaliza bem a detecção de
+  **erros** em outras pessoas. Falta testar execuções **erradas** de
+  pessoas novas.
 
 > O XGBoost de execução usa a mesma taxa de aprendizado (0,03) nos 4
-> exercícios; ela não foi ajustada por exercício com os atributos novos. Com
-> a base atual, a conformidade tem média maior; reavaliar quando houver mais
-> vídeos (principalmente execuções erradas).
+> exercícios; ela não foi ajustada por exercício com os atributos novos.
+> Agachamento, bíceps e desenvolvimento ainda não receberam vídeos novos.
 
 O retorno ao usuário deve ser tratado como alerta ("possível erro, revise a
 técnica"), não como veredito.
@@ -169,4 +184,5 @@ técnica"), não como veredito.
 | tag `v1-antes-da-reorganizacao` | estado antes da reorganização (nomes antigos: `adm/`, `user/`, `models/`…) |
 | commit `1a8be2c` | última versão com o modelo de coordenadas (XGBoost) |
 | commit `3cb0705` | atributos biomecânicos + XGBoost (exercício) + conformidade (execução) |
-| atual | atributos biomecânicos + XGBoost (exercício e execução) |
+| commit `af7e6f5` | atributos biomecânicos + XGBoost (exercício e execução), base v2 |
+| atual | idem, base v3 (30 vídeos novos de elevação lateral) |

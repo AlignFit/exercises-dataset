@@ -18,6 +18,7 @@ pessoas da equipe. Rodar de dentro da pasta, nesta ordem (o 1 gera
 | `2_combinacoes_e_conformidade.py` | combinações de modelos, atributos por exercício e **conformidade** | conformidade + externos detecta 75–100% dos erros |
 | `3_frame_a_frame.py <base.csv>` | classificar cada frame e votar por vídeo | não supera os atributos por vídeo |
 | `4_classificador_exercicio.py` | classificador de exercício com os novos atributos | biomecânico + coordenadas: RF 95,8%, XGBoost 94,0% (mantido o XGBoost) |
+| `antes_depois_base_v3.py <keypoints.csv>` | XGBoost x conformidade na elevação lateral, base v2 x v3, por pessoa, por sessão e no teste externo | v3: XGBoost 10/11 corretas externas, 80% por sessão |
 | `teste_externo.py <keypoints.csv>` | modelos treinados na base inteira aplicados a vídeos novos | conformidade aceitou 8/11 corretas externas |
 
 `feats_exploracao.py` é a primeira versão dos atributos biomecânicos; a versão

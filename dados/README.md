@@ -5,9 +5,23 @@ detectada em um frame** de um vídeo.
 
 | Arquivo | Vídeos | Frames | Uso | TCC |
 |---|---|---|---|---|
-| `base-v2.csv` | 240 | 16.056 | **base atual de treino** | Seção 7 |
+| `base-v3.csv` | 270 | 17.659 | **base atual de treino**: v2 + 30 vídeos de elevação lateral | — |
+| `base-v2.csv` | 240 | 16.056 | base da Seção 7 | Seção 7 |
 | `base-v1.csv` | 537 | 19.868 | base antiga (notebooks e experimentos legados) | Seções 4–6 |
 | `exemplo-video-usuario.csv` | 1 | — | exemplo para `inferencia/` | — |
+
+## base-v3.csv
+
+Base v2 + 30 vídeos de elevação lateral gravados em 26/11/2026 por paulo, em 4
+sessões novas (S07–S10), cada uma com execuções corretas **e** erradas
+alternadas (15 corretas, 15 erradas).
+
+Elevação lateral na v3: equipe 27 corretas + 27 erradas (bruno 4+4, caio 2+2,
+paulo 21+21) + 37 externos corretos. Os demais exercícios são iguais à v2.
+
+> 42 dos 54 vídeos da equipe na elevação lateral são de uma só pessoa
+> (paulo): o modelo pode aprender o jeito dessa pessoa. Ver "Resultados" no
+> README principal.
 
 ## base-v2.csv
 
