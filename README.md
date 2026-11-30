@@ -131,12 +131,13 @@ cd ../iac-infra && ./scripts/update.sh models
 
 ---
 
-## Resultados atuais (base v3)
+## Resultados atuais (base v2)
 
 Acurácia balanceada **por pessoa** (o modelo nunca viu a pessoa testada);
-50% equivale a um palpite aleatório.
+50% equivale a um palpite aleatório. São os números da Seção 9 do TCC.
 
 **Exercício (XGBoost):** 94,0% (modelo anterior, só coordenadas: 93,7%).
+Teste externo (11 vídeos de pessoas que nunca estiveram na base): 11/11.
 
 **Execução** — modelo em uso: XGBoost biomecânico. Para comparação, a
 conformidade e o modelo anterior (XGBoost só com coordenadas):
@@ -146,33 +147,21 @@ conformidade e o modelo anterior (XGBoost só com coordenadas):
 | Agachamento | 58,3% | 58% | 67% | 68,1% | 75,0% |
 | Bíceps | 70,8% | 91% | 42% | 79,2% | 70,8% |
 | Desenvolvimento | 79,2% | 92% | 83% | 77,8% | 62,5% |
-| Elevação lateral ¹ | 52,4% | 30% | 78% | 58,7% | 65,3% |
-
-¹ Treinada na base v3 (com os 30 vídeos novos); os demais exercícios usam
-os mesmos dados da v2.
-
-### Elevação lateral: efeito dos 30 vídeos novos
-
-| Modelo | Base | Por pessoa | Por sessão | Erradas detectadas (por sessão) | Teste externo: corretas aceitas |
-|---|---|---|---|---|---|
-| XGBoost | v2 | 59,7% | 54,2% | 5/12 | 8/11 |
-| **XGBoost (em uso)** | **v3** | 52,4% | **79,6%** | **21/27** | **10/11** |
-| Conformidade | v2 | 72,2% | 79,2% | 11/12 | 8/11 |
-| Conformidade | v3 | 58,7% | 74,1% | 21/27 | 6/11 |
-
-- **Teste externo:** 11 vídeos de elevação lateral **correta** de pessoas que
-  nunca estiveram na base. O exercício é identificado em 11/11. Modelo
-  original (coordenadas): 3/11 corretas aceitas.
-- **Por sessão** (cada sessão testada com um modelo treinado sem ela): o
-  XGBoost passou de 54% para 80% com os vídeos novos.
-- **Por pessoa** caiu (52%), principalmente em bruno (25%): a maioria dos
-  vídeos é de paulo e o modelo ainda não generaliza bem a detecção de
-  **erros** em outras pessoas. Falta testar execuções **erradas** de
-  pessoas novas.
+| Elevação lateral | 59,7% | 67% | 50% | 72,2% | 65,3% |
+| **Média** | **67,0%** | | | **74,3%** | **68,4%** |
 
 > O XGBoost de execução usa a mesma taxa de aprendizado (0,03) nos 4
 > exercícios; ela não foi ajustada por exercício com os atributos novos.
-> Agachamento, bíceps e desenvolvimento ainda não receberam vídeos novos.
+
+### Experimento: base v3 (não usada no treino)
+
+`dados/base-v3.csv` acrescenta 30 vídeos de elevação lateral (uma só
+pessoa). Na elevação lateral, o XGBoost treinado nela subiu de 54,2% para
+79,6% na avaliação por sessão e aceitou 10/11 corretas no teste externo (v2:
+8/11), mas caiu de 59,7% para 52,4% por pessoa, porque a maioria dos vídeos
+passou a ser de uma única pessoa. Para manter os quatro exercícios no mesmo
+patamar, o treino segue na v2. Reproduzir com
+`experimentos/otimizacao/antes_depois_base_v3.py`.
 
 O retorno ao usuário deve ser tratado como alerta ("possível erro, revise a
 técnica"), não como veredito.
@@ -185,4 +174,5 @@ técnica"), não como veredito.
 | commit `1a8be2c` | última versão com o modelo de coordenadas (XGBoost) |
 | commit `3cb0705` | atributos biomecânicos + XGBoost (exercício) + conformidade (execução) |
 | commit `af7e6f5` | atributos biomecânicos + XGBoost (exercício e execução), base v2 |
-| atual | idem, base v3 (30 vídeos novos de elevação lateral) |
+| commit `f5080ee` | idem, base v3 (30 vídeos novos de elevação lateral) |
+| atual | atributos biomecânicos + XGBoost (exercício e execução), base v2 |
