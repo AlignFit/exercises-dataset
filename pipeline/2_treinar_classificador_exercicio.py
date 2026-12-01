@@ -43,8 +43,13 @@ def main():
     # Avaliação 1 — por pessoa: treina sem a pessoa e testa nela
     print("\nAcurácia balanceada deixando cada grupo de fora:")
     equipe = []
-    for grupo in ["bruno", "caio", "paulo", "externo"]:
-        teste = pessoas == grupo
+    externo = ~np.isin(pessoas, ["bruno", "caio", "paulo"])
+    grupos = {"bruno": pessoas == "bruno", "caio": pessoas == "caio",
+              "paulo": pessoas == "paulo", "externo": pessoas == "externo",
+              "ext_novos": externo & (pessoas != "externo")}
+    for grupo, teste in grupos.items():
+        if not teste.any():
+            continue
         modelo = ClassificadorExercicio().fit(X[~teste], y[~teste])
         acc = balanced_accuracy_score(y[teste], modelo.predict(X[teste]))
         if grupo != "externo":

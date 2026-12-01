@@ -23,6 +23,13 @@ paulo 21+21) + 37 externos corretos. Os demais exercícios são iguais à v2.
 > (paulo): o modelo pode aprender o jeito dessa pessoa. Por isso, e para
 > manter os quatro exercícios no mesmo patamar, o treino usa a base v2.
 
+## base-v4.csv (usada no treino)
+
+Base v2 + 40 vídeos **corretos** de pessoas externas (agachamento 11,
+desenvolvimento 20, elevação lateral 9), uma pessoa por vídeo (`ext04`…`ext51`).
+Vídeos em `videos/externos_v4/`. Os 10 vídeos de teste final (pessoas ext01–03,
+ext24–30) não estão em nenhuma base.
+
 ## base-v2.csv
 
 Gravações da equipe (com pessoa e sessão no nome do arquivo) + vídeos externos

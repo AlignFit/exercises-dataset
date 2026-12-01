@@ -76,7 +76,7 @@ def treinar(tipo, exercicio, X_todos, meta_todos):
     X, meta = X_todos[sel], meta_todos[sel]
     y = (meta["tipo_execucao"] == "errada").astype(int).values
     pessoas = meta["pessoa"].values
-    externo = pessoas == "externo"
+    externo = ~np.isin(pessoas, PESSOAS_EQUIPE)  # "externo" e ext01, ext02…
     print(f"Equipe: {int((~externo & (y == 0)).sum())} corretas, {int((y == 1).sum())} erradas"
           f"  |  externos: {int(externo.sum())} corretas"
           f"{' (não usados no XGBoost)' if tipo == 'xgboost' else ''}")
